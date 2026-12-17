@@ -105,7 +105,7 @@ def fetch_token(force=False):
     if not key:
         die("GARMIN_API_KEY não definida. Veja o README.")
     status, _, body = http(
-        "POST", BASE_URL + TOKEN_PATH, {"Authorization": f"ApiKey {key}", "Accept": "application/json"}, b""
+        "POST", BASE_URL + TOKEN_PATH, {"Authorization": f"ApiKey {key}", "Accept": "*/*"}, b""
     )
     if status != 200:
         die(f"Falha ao obter token (HTTP {status}): {body[:300].decode('utf-8', 'replace')}\n"
