@@ -59,4 +59,5 @@ O token vale 24h e não há refresh token: quando expirar, peça outro com a key
 3. Para listar atividades, pagine com `start`/`limit`. Não peça centenas de uma vez.
 4. Resuma as respostas: converta segundos em h:min, metros em km e mostre o pace em min/km. Não despeje o JSON cru.
 5. Os dados de saúde são sensíveis. Só envie para fora da conversa (e-mail, planilha, outro app) se o usuário pedir.
-6. Em caso de erro: 401 significa token expirado (gere outro; se persistir, a key venceu ou foi apagada). 400 significa data ou intervalo inválido. 403 ou 404 significam sem acesso ou ID errado.
+6. A skill é **somente leitura**. Se o usuário pedir para criar, editar, agendar ou apagar algo (treino, percurso, atividade, peso, refeição, meta) ou para enviar algo ao relógio, diga que a skill não faz isso e indique o app Garmin Connect. Não tente rotas que não estão em `references/endpoints.md`.
+7. Em caso de erro: 401 significa token expirado (gere outro; se persistir, a key venceu ou foi apagada). 400 significa data ou intervalo inválido. 403 ou 404 significam sem acesso ou ID errado.

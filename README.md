@@ -4,6 +4,20 @@ Skill que dá à sua Bot (Grok Bot, Claude ou outro agente com shell) acesso de 
 
 Ela cobre atividades (lista, detalhes e download do .FIT), passos, sono, HRV, frequência cardíaca, Body Battery, estresse, SpO2, VO2 máx., idade fitness, peso, hidratação, nutrição, ciclo menstrual e perfil.
 
+> [!IMPORTANT]
+> **Esta skill é somente leitura (read-only).** Ela só **consulta** dados. Ela não cria, edita, apaga nem envia nada para o Garmin Connect ou para o relógio.
+>
+> A Garmin Connect Personal API só tem rotas `GET`. Por isso a skill **não consegue**:
+>
+> - criar, editar ou agendar **treinos** (workouts), planos de treino ou calendário
+> - enviar treinos ou percursos para o **relógio**
+> - criar ou importar **percursos** (courses)
+> - enviar atividades ou arquivos **.FIT/GPX**, nem editar, renomear, apagar ou favoritar atividades
+> - registrar **peso, comida, hidratação** ou ciclo menstrual
+> - alterar **metas**, zonas de frequência cardíaca, perfil ou configurações
+>
+> "Baixar o .FIT" significa só fazer o download de uma atividade que já existe. Para qualquer coisa que grave dados, use o app Garmin Connect.
+
 ```
 garmin-connect-skill/
 ├── SKILL.md                 # instruções que a Bot lê (quando usar, como chamar, regras)
@@ -139,7 +153,7 @@ Peça à Bot:
 
 ## Limitações
 
-- **Somente leitura.** A Personal API não cria nem edita treinos, atividades ou peso.
+- **Somente leitura.** Não cria, edita nem apaga treinos, percursos, atividades, peso, comida, metas ou configurações (veja o aviso no topo).
 - Só dá acesso aos **seus** dados. Para apps com vários usuários, o caminho é o Garmin Connect Developer Program (Business/Enterprise).
 - Cada rota tem um intervalo máximo de datas (por exemplo, 28 dias para passos e estresse, 31 para sono e Body Battery, 1 ano para resumos diários).
 
